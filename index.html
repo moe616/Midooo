@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mido Store</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --flame: #ff6a00;
+      --dark: #0b0b0b;
+      --glass: rgba(255,106,0,0.1);
+      --border: rgba(255,106,0,0.4);
+      --whatsapp: #25d366;
+    }
+
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(120deg, #000, #1a1a1a);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 30px 20px;
+      text-align: center;
+      background: linear-gradient(to right, rgba(255,106,0,0.2), transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--flame);
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.8;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 25px;
+      flex: 1;
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 25px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 15px 35px rgba(255,106,0,0.5);
+    }
+
+    .card:hover h3, .card:hover .price {
+      text-shadow: 0 0 12px rgba(255,106,0,0.8);
+    }
+
+    .card h3 {
+      color: var(--flame);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      transition: 0.3s;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      margin: 6px 0;
+      transition: 0.3s;
+    }
+
+    .btn {
+      margin-top: 15px;
+      display: inline-block;
+      background: var(--flame);
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #ff8c33;
+      box-shadow: 0 6px 20px rgba(255,106,0,0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.6;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      text-decoration: none;
+      z-index: 1000;
+      transition: all 0.3s;
+    }
+
+    .whatsapp:hover { transform: scale(1.05); }
+
+    .lang-btn-bottom {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      transition: all 0.3s;
+    }
+
+    .lang-btn-bottom:hover { transform: scale(1.05); }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 25px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      backdrop-filter: blur(12px);
+      text-align: center;
+      z-index: 2000;
+      transition: transform 0.3s;
+    }
+
+    .popup.active { transform: translate(-50%, -50%) scale(1); }
+
+    .popup h4 { color: var(--flame); margin-bottom: 15px; }
+    .popup p { margin-bottom: 20px; }
+
+    .popup .close-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: #ff6a00;
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .popup .close-btn:hover { transform: scale(1.05); box-shadow: 0 6px 15px rgba(255,106,0,0.5); }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 id="title">Mido Store</h1>
+    <p id="subtitle">Fast • Secure • Affordable Services</p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h3 id="p1">UC PUBG</h3>
+      <div class="price">60 UC — $1</div>
+      <div class="price">325 UC — $5</div>
+      <div class="price">660 UC — $10</div>
+      <div class="btn" onclick="openPopup('UC PUBG')">Pay with Whish</div>
+    </div>
+
+    <div class="card">
+      <h3 id="p2">Netflix</h3>
+      <div class="price">$1.5 / Month</div>
+      <div class="btn" onclick="openPopup('Netflix')">Pay with Whish</div>
+    </div>
+
+    <div class="card">
+      <h3 id="p3">Followers</h3>
+      <div class="price">1000 — $4</div>
+      <div class="price">For more info, ask on WhatsApp</div>
+      <div class="btn" onclick="openPopup('Followers')">Pay with Whish</div>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Mido Store
+  </footer>
+
+  <a class="whatsapp" 
+     href="https://wa.me/96171176548?text=Hello%20Mido%20Store,%20I%20want%20to%20order" target="_blank">
+    WhatsApp Order
+  </a>
+
+  <button class="lang-btn-bottom" onclick="toggleLang()">العربية</button>
+
+  <div class="popup" id="popup">
+    <h4 id="popup-title">Payment Instructions</h4>
+    <p id="popup-text">
+      Please send the amount via Whish to:<br>
+      <strong>Number:</strong> 71176548<br>
+      <strong>Name:</strong> Mohammad<br>
+      After sending, click "Confirm Order" to notify us via WhatsApp.
+    </p>
+    <a id="confirm-btn" class="close-btn" target="_blank">Confirm Order</a>
+  </div>
+
+  <script>
+    let lang = "en";
+
+    function toggleLang() {
+      if(lang === "en"){
+        document.documentElement.lang = "ar";
+        document.body.style.direction = "rtl";
+        title.innerText = "متجر ميدو";
+        subtitle.innerText = "خدمات سريعة • آمنة • بأسعار مناسبة";
+        p1.innerText = "شدات ببجي";
+        p2.innerText = "نتفليكس";
+        p3.innerText = "متابعين";
+        document.querySelector(".whatsapp").innerText = "طلب عبر واتساب";
+        document.querySelector(".lang-btn-bottom").innerText = "English";
+        lang = "ar";
+      } else {
+        document.documentElement.lang = "en";
+        document.body.style.direction = "ltr";
+        title.innerText = "Mido Store";
+        subtitle.innerText = "Fast • Secure • Affordable Services";
+        p1.innerText = "UC PUBG";
+        p2.innerText = "Netflix";
+        p3.innerText = "Followers";
+        document.querySelector(".whatsapp").innerText = "WhatsApp Order";
+        document.querySelector(".lang-btn-bottom").innerText = "العربية";
+        lang = "en";
+      }
+    }
+
+    function openPopup(product){
+      const popup = document.getElementById('popup');
+      popup.classList.add('active');
+      const confirmBtn = document.getElementById('confirm-btn');
+
+      if(lang === "en"){
+        document.getElementById('popup-title').innerText = `${product} Payment Instructions`;
+        document.getElementById('popup-text').innerHTML = `
+          Please send the amount via Whish to:<br>
+          <strong>Number:</strong> 71176548<br>
+          <strong>Name:</strong> Mohammad<br>
+          After sending, click "Confirm Order" to notify us via WhatsApp.
+        `;
+        confirmBtn.href = `https://wa.me/96171176548?text=Hello Mido Store, I paid for ${encodeURIComponent(product)}.`;
+      } else {
+        let productAR = product === "UC PUBG" ? "شدات ببجي" : (product === "Netflix" ? "نتفليكس" : "متابعين");
+        document.getElementById('popup-title').innerText = `تعليمات الدفع لـ ${productAR}`;
+        document.getElementById('popup-text').innerHTML = `
+          الرجاء إرسال المبلغ عبر ويش إلى:<br>
+          <strong>الرقم:</strong> 71176548<br>
+          <strong>الاسم:</strong> محمد<br>
+          بعد الدفع، اضغط على "تأكيد الطلب" لإبلاغنا عبر واتساب.
+        `;
+        confirmBtn.href = `https://wa.me/96171176548?text=مرحبا متجر ميدو، لقد دفعت ثمن ${encodeURIComponent(productAR)}.`;
+      }
+
+      confirmBtn.addEventListener('click', ()=>{
+        popup.classList.remove('active');
+      }, { once: true });
+    }
+  </script>
+
+</body>
+</html>
